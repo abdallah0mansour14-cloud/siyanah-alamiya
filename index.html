@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="صيانة العالمية" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>صيانة العالمية — إدارة صيانة المطابخ والرخام</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <style>
+    /* Standalone browser theme tokens (light & dark auto) */
+    :root {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1210;
+        --content: #0f1916;
+        --card: #13211d;
+        --card-border: #22352f;
+        --border: #22352f;
+        --foreground: #edf2f0;
+        --muted-foreground: #96aba3;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
+      }
+    }
+    :root {
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: rgba(15, 118, 110, 0.12);
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    html, body {
+      font-family: var(--font-ui);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .inp {
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      width: 100%;
+      transition: border-color 0.15s ease;
+    }
+    .inp:focus { outline: none; border-color: var(--brand); }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    .nav-active {
+      background: var(--brand);
+      color: #fff !important;
+      border-color: var(--brand) !important;
+    }
+
+    .tech-tab.active { color: var(--brand); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .mobile-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 56px);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: var(--background);
+    }
+    @media (max-width: 500px) {
+      .mobile-shell { border: none; max-width: 100%; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .safe-top { padding-top: max(0.5rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(0.55rem, env(safe-area-inset-bottom)); }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      #print-area { display: block !important; position: static !important; background: #fff !important; color: #111 !important; padding: 0 !important; }
+      #app-root { display: none !important; }
+      * { color: #111 !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+
+  <div id="app-root" class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="no-print safe-top sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0" style="background: var(--brand);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="min-w-0 leading-tight">
+            <div id="hdr-company" class="text-xs sm:text-sm font-bold truncate">صيانة العالمية</div>
+            <div id="hdr-session" class="text-xs text-[var(--muted-foreground)] truncate">صيانة المطابخ والرخام · آيفون وأندرويد</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-install-app" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer" style="background: var(--accent);">تثبيت التطبيق</button>
+          <button type="button" id="quick-switch-admin" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer hover:opacity-85">لوحة الإدارة</button>
+          <button type="button" id="quick-switch-tech" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer hover:opacity-85">تطبيق الفني</button>
+          <button type="button" id="btn-logout" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer hover:opacity-85" style="border-color: rgba(220,38,38,0.3); color: var(--danger); background: var(--danger-soft);">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="screen-login" class="flex-1 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
+        <div class="text-center space-y-1">
+          <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-white mb-2" style="background: var(--brand);">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h1 class="text-xl font-bold">صيانة العالمية</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">إدارة صيانة المطابخ والرخام · تطبيق الفني ولوحة الإدارة</p>
+        </div>
+
+        <form id="login-form" class="space-y-3">
+          <div>
+            <label for="login-account" class="block text-xs text-[var(--muted-foreground)] mb-1">الحساب</label>
+            <select id="login-account" class="inp"></select>
+          </div>
+          <div>
+            <label for="login-pin" class="block text-xs text-[var(--muted-foreground)] mb-1">رمز الدخول (PIN)</label>
+            <input id="login-pin" type="password" inputmode="numeric" class="inp num" placeholder="أدخل الرمز السري" />
+          </div>
+          <div id="login-error" class="hidden text-xs font-semibold p-2.5 rounded-lg" style="background: var(--danger-soft); color: var(--danger);"></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer hover:opacity-90" style="background: var(--brand);">دخول</button>
+        </form>
+
+        <div class="pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="text-xs text-[var(--muted-foreground)] text-center">دخول سريع للتجربة:</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="demo-admin-btn" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-[var(--border)] cursor-pointer hover:opacity-85" style="background: var(--brand-soft); color: var(--brand);">لوحة الإدارة (1234)</button>
+            <button type="button" id="demo-tech-btn" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-[var(--border)] cursor-pointer hover:opacity-85" style="background: var(--info-soft); color: var(--info);">فني: أحمد (1111)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section id="screen-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+      <!-- Admin Nav Strip -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="قائمة الإدارة">
+        <button type="button" data-atab="overview" class="admin-tab nav-active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">نظرة عامة</button>
+        <button type="button" data-atab="jobs" class="admin-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">الطلبات <span id="badge-pending" class="hidden mr-1 px-1.5 py-0.2 rounded-full text-xs text-white" style="background: var(--accent);">0</span></button>
+        <button type="button" data-atab="map" class="admin-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">الخريطة والمتابعة</button>
+        <button type="button" data-atab="techs" class="admin-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">الفنيون</button>
+        <button type="button" data-atab="chat" class="admin-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">المحادثات <span id="badge-chat" class="hidden mr-1 px-1.5 rounded-full text-xs text-white" style="background: var(--danger);">0</span></button>
+        <button type="button" data-atab="reports" class="admin-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">التقارير</button>
+        <button type="button" data-atab="settings" class="admin-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">الإعدادات</button>
+      </nav>
+
+      <!-- Admin: Overview -->
+      <div id="atab-overview" class="space-y-4">
+        <div id="admin-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold">طلبات بانتظار المراجعة والاعتماد</h2>
+              <button type="button" id="btn-new-job-ov" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer" style="background: var(--brand);">+ طلب صيانة جديد</button>
+            </div>
+            <div id="ov-pending-list" class="space-y-2.5"></div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <h2 class="text-sm font-bold">حالة الفنيين الآن</h2>
+            <div id="ov-tech-status" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Jobs -->
+      <div id="atab-jobs" class="hidden space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center gap-2.5 justify-between">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+            <input id="job-search" type="search" class="inp sm:w-56" placeholder="ابحث بالعميل أو الرقم أو العنوان..." />
+            <select id="job-filter-status" class="inp sm:w-40">
+              <option value="all">كل الحالات</option>
+              <option value="new">جديد</option>
+              <option value="en_route">في الطريق</option>
+              <option value="in_progress">بدأ الشغل</option>
+              <option value="pending_approval">بانتظار الاعتماد</option>
+              <option value="approved">معتمد ومكتمل</option>
+              <option value="rejected">معاد للتعديل</option>
+            </select>
+            <select id="job-filter-cat" class="inp sm:w-36">
+              <option value="all">مطابخ + رخام</option>
+              <option value="مطبخ">صيانة مطبخ</option>
+              <option value="رخام">صيانة رخام</option>
+            </select>
+          </div>
+          <button type="button" id="btn-new-job" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer shrink-0" style="background: var(--brand);">+ طلب صيانة جديد</button>
+        </div>
+        <div id="admin-jobs-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Admin: Map -->
+      <div id="atab-map" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h2 class="text-sm font-bold">خريطة توزيع الفنيين والعملاء</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">اضغط على أي نقطة لفتح موقعها الحقيقي على Google Maps</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--brand);"></span>فني</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--accent);"></span>عميل نشط</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--info);"></span>بانتظار الاعتماد</span>
+              </div>
+            </div>
+            <div class="w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+              <svg id="live-map-svg" viewBox="0 0 700 420" class="w-full h-auto block" role="img" aria-label="خريطة متابعة الفنيين والعملاء"></svg>
+            </div>
+            <div id="map-selected-card" class="hidden p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-between gap-3 flex-wrap text-xs"></div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">المواقع النشطة وروابط Google Maps</h3>
+            <div id="map-pins-list" class="space-y-2 max-h-[420px] overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Technicians -->
+      <div id="atab-techs" class="hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">إضافة فني صيانة جديد</h2>
+          <form id="form-add-tech" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+            <input id="t-name" type="text" class="inp sm:col-span-2" placeholder="اسم الفني" required />
+            <input id="t-phone" type="tel" class="inp num" placeholder="رقم الجوال" required />
+            <select id="t-spec" class="inp">
+              <option value="مطابخ ورخام">مطابخ ورخام</option>
+              <option value="فني مطابخ">فني مطابخ</option>
+              <option value="فني رخام">فني رخام</option>
+            </select>
+            <input id="t-pin" type="text" inputmode="numeric" class="inp num" placeholder="رمز PIN" value="4444" required />
+            <button type="submit" class="sm:col-span-5 sm:justify-self-start px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style="background: var(--brand);">+ إنشاء حساب الفني</button>
+          </form>
+        </div>
+        <div id="techs-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Admin: Chat & Calls with Technicians -->
+      <div id="atab-chat" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2">
+          <h2 class="text-sm font-bold px-1">الفنيون (اتصال / محادثة / صوت)</h2>
+          <div id="admin-chat-tech-list" class="space-y-1.5"></div>
+        </div>
+        <div id="admin-chat-pane" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col min-h-[420px]"></div>
+      </div>
+
+      <!-- Admin: Reports (Operations Only — No Prices) -->
+      <div id="atab-reports" class="hidden space-y-4">
+        <div id="rep-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-sm font-bold">تقرير أداء الفنيين</h2>
+            <div class="flex gap-2">
+              <button type="button" id="btn-print-report" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] cursor-pointer hover:opacity-85">طباعة التقرير PDF</button>
+              <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] cursor-pointer hover:opacity-85">تصدير Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table class="w-full text-right text-xs">
+              <thead style="background: var(--background);">
+                <tr>
+                  <th class="p-3 font-semibold">الفني</th>
+                  <th class="p-3 font-semibold">التخصص</th>
+                  <th class="p-3 font-semibold text-center">نشطة</th>
+                  <th class="p-3 font-semibold text-center">بانتظار الاعتماد</th>
+                  <th class="p-3 font-semibold text-center">مكتملة ومعتمدة</th>
+                </tr>
+              </thead>
+              <tbody id="rep-tech-rows" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Settings -->
+      <div id="atab-settings" class="hidden max-w-2xl space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+          <h2 class="text-sm font-bold">إعدادات صيانة العالمية والصلاحيات</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="set-company" class="block text-xs text-[var(--muted-foreground)] mb-1">اسم التطبيق / الشركة</label>
+              <input id="set-company" type="text" class="inp" />
+            </div>
+            <div>
+              <label for="set-phone" class="block text-xs text-[var(--muted-foreground)] mb-1">هاتف الإدارة</label>
+              <input id="set-phone" type="tel" class="inp num" />
+            </div>
+            <div>
+              <label for="set-admin-pin" class="block text-xs text-[var(--muted-foreground)] mb-1">رمز دخول الإدارة (PIN)</label>
+              <input id="set-admin-pin" type="text" inputmode="numeric" class="inp num" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold">السماح للفنيين بتسجيل طلبات صيانة جديدة بأنفسهم</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">لو مغلق: الإدارة فقط تنشئ الطلبات وتوزعها. لو مفتوح: يظهر للفني زر «+ طلب جديد» في تطبيقه.</div>
+            </div>
+            <input id="set-tech-create" type="checkbox" class="w-5 h-5 mt-1 accent-[#0f766e] cursor-pointer shrink-0" />
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-[var(--border)] space-y-1.5 text-xs" style="background: var(--brand-soft);">
+            <div class="font-bold" style="color: var(--brand);">تثبيت «صيانة العالمية» على الآيفون والأندرويد:</div>
+            <div>• <strong>آيفون (Safari):</strong> افتح رابط التطبيق واضغط زر المشاركة ثم <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</div>
+            <div>• <strong>أندرويد (Chrome):</strong> افتح رابط التطبيق واضغط القائمة ثم <strong>«تثبيت التطبيق» (Install App)</strong>.</div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+            <button type="button" id="btn-save-settings" class="px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style="background: var(--brand);">حفظ الإعدادات</button>
+            <button type="button" id="btn-reset-demo" class="px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer" style="border-color: rgba(220,38,38,0.3); color: var(--danger); background: var(--danger-soft);">إعادة تعيين بيانات التجربة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICIAN MOBILE APP ==================== -->
+    <section id="screen-tech" class="hidden flex-1 w-full">
+      <div class="mobile-shell flex flex-col">
+        <div class="px-4 py-3 bg-[var(--card)] border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="tech-hello" class="text-sm font-bold truncate">مرحباً</div>
+            <div id="tech-sub" class="text-xs text-[var(--muted-foreground)]">مهام الصيانة المسندة لك</div>
+          </div>
+          <button type="button" id="tech-btn-new-job" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer shrink-0" style="background: var(--brand);">+ طلب جديد</button>
+        </div>
+
+        <div class="flex-1 p-3.5 pb-24 space-y-3">
+          <div id="ttab-today" class="space-y-3"></div>
+          <div id="ttab-history" class="hidden space-y-3"></div>
+          <div id="ttab-stats" class="hidden space-y-3"></div>
+          <div id="ttab-chat" class="hidden space-y-3"></div>
+          <div id="ttab-job-detail" class="hidden space-y-3"></div>
+        </div>
+
+        <nav class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-30 bg-[var(--card)] border-t border-[var(--border)] grid grid-cols-4 pt-2 px-1" aria-label="تطبيق الفني">
+          <button type="button" data-ttab="today" class="tech-tab active flex flex-col items-center gap-0.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>مهامي</span>
+          </button>
+          <button type="button" data-ttab="chat" class="tech-tab relative flex flex-col items-center gap-0.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>المحادثة</span>
+            <span id="tech-chat-badge" class="hidden absolute top-0 left-4 px-1.5 rounded-full text-xs text-white font-bold" style="background: var(--danger);">0</span>
+          </button>
+          <button type="button" data-ttab="history" class="tech-tab flex flex-col items-center gap-0.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>سجلي</span>
+          </button>
+          <button type="button" data-ttab="stats" class="tech-tab flex flex-col items-center gap-0.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            <span>إنجازاتي</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL: Create Job -->
+  <div id="modal-job" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3" style="background: rgba(0,0,0,0.55);" role="dialog" aria-modal="true">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h3 class="text-sm font-bold">إنشاء طلب صيانة جديد</h3>
+        <button type="button" data-close-modal="modal-job" class="w-8 h-8 rounded-lg border border-[var(--border)] text-sm cursor-pointer">✕</button>
+      </div>
+      <form id="form-job" class="p-4 overflow-y-auto space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">اسم العميل *</label>
+            <input id="j-client" type="text" class="inp" required placeholder="مثال: أ. محمد علي" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">رقم الجوال *</label>
+            <input id="j-phone" type="tel" class="inp num" required placeholder="010xxxxxxxx" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">العنوان الكامل *</label>
+          <input id="j-address" type="text" class="inp" required placeholder="المدينة، الحي، الشارع، العمارة، الشقة" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">نوع الصيانة</label>
+            <select id="j-cat" class="inp">
+              <option value="مطبخ">صيانة مطبخ</option>
+              <option value="رخام">صيانة رخام</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">الأولوية</label>
+            <select id="j-priority" class="inp">
+              <option value="عادي">عادي</option>
+              <option value="عاجل">عاجل</option>
+            </select>
+          </div>
+          <div id="j-tech-wrap" class="col-span-2 sm:col-span-1">
+            <label class="block text-[var(--muted-foreground)] mb-1">تعيين فني</label>
+            <select id="j-tech" class="inp"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">موعد الزيارة</label>
+          <input id="j-time" type="text" class="inp" value="اليوم - 2:00 م" />
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">وصف العطل / المشكلة *</label>
+          <textarea id="j-desc" rows="2" class="inp" required placeholder="مثلاً: كسر في رخامة الحوض + ضبط مفصلتين ضلفة سفلية"></textarea>
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">رابط Google Maps أو إحداثيات (اختياري)</label>
+          <input id="j-maps" type="text" class="inp" placeholder="30.0444,31.2357 أو رابط خرائط جوجل" />
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">صور المشكلة (اختياري)</label>
+          <input id="j-photos" type="file" accept="image/*" multiple class="inp" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-job" class="px-4 py-2 rounded-xl border border-[var(--border)] cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl font-bold text-white cursor-pointer" style="background: var(--brand);">حفظ وإرسال الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Admin Job Review & Approval -->
+  <div id="modal-review" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3" style="background: rgba(0,0,0,0.55);" role="dialog" aria-modal="true">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h3 id="rev-title" class="text-sm font-bold">مراجعة تفاصيل الطلب</h3>
+        <button type="button" data-close-modal="modal-review" class="w-8 h-8 rounded-lg border border-[var(--border)] text-sm cursor-pointer">✕</button>
+      </div>
+      <div id="rev-body" class="p-4 overflow-y-auto space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Photo Preview -->
+  <div id="modal-photo" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.88);" role="dialog" aria-modal="true">
+    <button type="button" data-close-modal="modal-photo" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white text-black font-bold cursor-pointer">✕</button>
+    <img id="modal-photo-img" src="" alt="صورة الصيانة" class="max-w-full max-h-[90vh] rounded-xl object-contain" />
+  </div>
+
+  <!-- Print Area -->
+  <div id="print-area" class="hidden p-6"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl text-xs font-semibold text-white shadow-lg" style="background: #134e4a;"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = id => document.getElementById(id);
+      const STORE_KEY = 'siyanah_alamiya_db_v1';
+      const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('siyanah_alamiya_sync') : null;
+
+      const STATUS_META = {
+        new:              { label: 'جديد',             bg: 'var(--info-soft)',   color: 'var(--info)' },
+        en_route:         { label: 'في الطريق',        bg: 'var(--accent-soft)', color: 'var(--accent)' },
+        in_progress:      { label: 'بدأ الشغل',        bg: 'var(--brand-soft)',  color: 'var(--brand)' },
+        pending_approval: { label: 'بانتظار الاعتماد', bg: 'var(--accent-soft)', color: 'var(--accent)' },
+        approved:         { label: 'معتمد ومكتمل',     bg: 'var(--ok-soft)',     color: 'var(--ok)' },
+        rejected:         { label: 'معاد للتعديل',     bg: 'var(--danger-soft)', color: 'var(--danger)' }
+      };
+
+      const PART_PRESETS = [
+        'مفصلة سوفت كلوز',
+        'مجرى درج هيدروليك',
+        'سيلكون مضاد للبكتيريا',
+        'إيبوكسي ومعجون رخام',
+        'مقبض ألمنيوم',
+        'أرجل مطبخ',
+        'صنفرة وتلميع رخام'
+      ];
+
+      function seedDB() {
+        return {
+          settings: {
+            companyName: 'صيانة العالمية',
+            companyPhone: '01000001111',
+            adminPin: '1234',
+            allowTechCreateJob: false
+          },
+          technicians: [
+            { id: 't1', name: 'أحمد حسن', phone: '01012345678', specialty: 'مطابخ ورخام', pin: '1111', active: true, lat: 30.056, lng: 31.330 },
+            { id: 't2', name: 'محمود سعيد', phone: '01123456789', specialty: 'فني مطابخ', pin: '2222', active: true, lat: 30.025, lng: 31.210 },
+            { id: 't3', name: 'كريم عادل', phone: '01234567890', specialty: 'فني رخام', pin: '3333', active: true, lat: 30.008, lng: 31.425 }
+          ],
+          jobs: [
+            {
+              id: 'SA-101', clientName: 'أ. طارق المنشاوي', clientPhone: '01099887766',
+              address: 'مدينة نصر، شارع عباس العقاد، عمارة 14، شقة 5',
+              lat: 30.059, lng: 31.337, mapsQuery: 'مدينة نصر شارع عباس العقاد القاهرة',
+              category: 'مطبخ', priority: 'عاجل', scheduledTime: 'اليوم - 1:00 م',
+              description: 'سقوط ضلفة سفلية بجانب الحوض وتحتاج استبدال مفصلتين + ضبط باقي الدلف + إعادة سيلكون للرخامة.',
+              techId: 't1', status: 'in_progress', createdAt: Date.now() - 3600000 * 3,
+              startedAt: Date.now() - 3600000, finishedAt: null, approvedAt: null,
+              issuePhotos: [], beforePhotos: [], afterPhotos: [],
+              parts: [{ name: 'مفصلة سوفت كلوز', qty: 2 }],
+              techNotes: 'جاري تثبيت المفصلات الجديدة وتجديد السيلكون.',
+              adminNotes: '', createdBy: 'admin'
+            },
+            {
+              id: 'SA-102', clientName: 'م. سارة إبراهيم', clientPhone: '01222334455',
+              address: 'التجمع الخامس، حي النرجس، فيلا 28',
+              lat: 30.015, lng: 31.441, mapsQuery: 'التجمع الخامس حي النرجس القاهرة الجديدة',
+              category: 'رخام', priority: 'عادي', scheduledTime: 'اليوم - 11:00 ص',
+              description: 'شرخ بطول 25 سم بجوار البوتاجاز البلوت-إن يحتاج لحام إيبوكسي بنفس اللون وتلميع.',
+              techId: 't3', status: 'pending_approval', createdAt: Date.now() - 3600000 * 6,
+              startedAt: Date.now() - 3600000 * 4, finishedAt: Date.now() - 1800000, approvedAt: null,
+              issuePhotos: [], beforePhotos: [], afterPhotos: [],
+              parts: [{ name: 'إيبوكسي ومعجون رخام', qty: 1 }, { name: 'صنفرة وتلميع رخام', qty: 1 }],
+              techNotes: 'تم لحام الشرخ ومطابقة اللون والتلميع النهائي بالكامل، والعميلة راضية جداً.',
+              adminNotes: '', createdBy: 'admin'
+            },
+            {
+              id: 'SA-103', clientName: 'د. هاني عبد الله', clientPhone: '01155443322',
+              address: 'المهندسين، شارع جامعة الدول، برج النيل',
+              lat: 30.051, lng: 31.201, mapsQuery: 'المهندسين جامعة الدول العربية الجيزة',
+              category: 'مطبخ', priority: 'عادي', scheduledTime: 'اليوم - 4:30 م',
+              description: 'تغيير مجريين أدراج متعطلين في الوحدة الرئيسية وتركيب مقابض جديدة.',
+              techId: 't2', status: 'new', createdAt: Date.now() - 3600000 * 2,
+              startedAt: null, finishedAt: null, approvedAt: null,
+              issuePhotos: [], beforePhotos: [], afterPhotos: [],
+              parts: [], techNotes: '', adminNotes: '', createdBy: 'admin'
+            },
+            {
+              id: 'SA-104', clientName: 'أ. نهى محمود', clientPhone: '01066778899',
+              address: 'المعادي، دجلة، شارع 216',
+              lat: 29.960, lng: 31.275, mapsQuery: 'المعادي دجلة القاهرة',
+              category: 'رخام', priority: 'عادي', scheduledTime: 'أمس',
+              description: 'تثبيت رخامة البار وإعادة عزل السيلكون حول الحوض.',
+              techId: 't1', status: 'approved', createdAt: Date.now() - 86400000 * 2,
+              startedAt: Date.now() - 86400000 * 1.5, finishedAt: Date.now() - 86400000 * 1.3, approvedAt: Date.now() - 86400000,
+              issuePhotos: [], beforePhotos: [], afterPhotos: [],
+              parts: [{ name: 'سيلكون مضاد للبكتيريا', qty: 2 }],
+              techNotes: 'تم التنفيذ والتسليم بنجاح.',
+              adminNotes: 'عمل ممتاز', createdBy: 'admin'
+            }
+          ],
+          messages: [
+            { id: 'm1', techId: 't1', sender: 'admin', text: 'يا أحمد لما توصل عند أ. طارق ابعتلي صورة قبل الشغل.', audio: '', ts: Date.now() - 3600000 * 2, readByAdmin: true, readByTech: true },
+            { id: 'm2', techId: 't1', sender: 'tech', text: 'حاضر يا فندم، وصلت وببدأ فك المفصلات دلوقتي.', audio: '', ts: Date.now() - 3600000, readByAdmin: false, readByTech: true },
+            { id: 'm3', techId: 't3', sender: 'tech', text: 'أنهيت لحام الرخامة وبعت التقرير للاعتماد.', audio: '', ts: Date.now() - 1500000, readByAdmin: false, readByTech: true }
+          ]
+        };
+      }
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed.messages)) parsed.messages = [];
+            return parsed;
+          }
+        } catch (_) {}
+        return seedDB();
+      }
+
+      let db = loadDB();
+      let session = null;
+      let adminTab = 'overview';
+      let techTab = 'today';
+      let activeTechJobId = null;
+      let activeChatTechId = db.technicians[0] ? db.technicians[0].id : null;
+      let mediaRecorder = null;
+      let recChunks = [];
+      let recTargetTechId = null;
+      let deferredInstallPrompt = null;
+
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        $('btn-install-app').classList.remove('hidden');
+      });
+
+      $('btn-install-app').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        $('btn-install-app').classList.add('hidden');
+      });
+
+      function saveDB() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+        catch (_) { toast('تنبيه: مساحة التخزين ممتلئة — جرب صور أصغر'); }
+        if (channel) { try { channel.postMessage({ type: 'sync', ts: Date.now() }); } catch (_) {} }
+      }
+
+      if (channel) {
+        channel.onmessage = () => { db = loadDB(); renderCurrent(); };
+      }
+      window.addEventListener('storage', e => {
+        if (e.key === STORE_KEY) { db = loadDB(); renderCurrent(); }
+      });
+
+      // ============================================================
+      // HELPERS
+      // ============================================================
+      const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+      const getTech = id => db.technicians.find(t => t.id === id);
+      const getJob = id => db.jobs.find(j => j.id === id);
+      const statusBadge = st => {
+        const m = STATUS_META[st] || STATUS_META.new;
+        return `<span class="badge" style="background:${m.bg};color:${m.color};">${m.label}</span>`;
+      };
+      const fmtDateTime = ts => ts ? new Date(ts).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+
+      function mapsUrl(job) {
+        if (job.mapsUrl && job.mapsUrl.startsWith('http')) return job.mapsUrl;
+        if (job.lat && job.lng) return `https://www.google.com/maps/dir/?api=1&destination=${job.lat},${job.lng}`;
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(job.mapsQuery || job.address || '')}`;
+      }
+
+      function waUrl(phone) {
+        let digits = String(phone || '').replace(/\D/g, '');
+        if (digits.startsWith('01') && digits.length === 11) digits = '20' + digits.slice(1);
+        else if (digits.startsWith('00')) digits = digits.slice(2);
+        return digits ? `https://wa.me/${digits}` : '#';
+      }
+
+      function unreadForAdmin(techId) {
+        return (db.messages || []).filter(m => (!techId || m.techId === techId) && m.sender === 'tech' && !m.readByAdmin).length;
+      }
+
+      function unreadForTech(techId) {
+        return (db.messages || []).filter(m => m.techId === techId && m.sender === 'admin' && !m.readByTech).length;
+      }
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 2500);
+      }
+
+      function openModal(id) { $(id).classList.remove('hidden'); }
+      function closeModal(id) { $(id).classList.add('hidden'); }
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+
+      function previewPhoto(src) {
+        $('modal-photo-img').src = src;
+        openModal('modal-photo');
+      }
+
+      function compressImages(fileList) {
+        const files = Array.from(fileList || []).slice(0, 4);
+        return Promise.all(files.map(file => new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 720;
+              const scale = Math.min(1, maxW / img.width);
+              const c = document.createElement('canvas');
+              c.width = Math.round(img.width * scale);
+              c.height = Math.round(img.height * scale);
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL('image/jpeg', 0.68));
+            };
+            img.onerror = () => resolve(null);
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        }))).then(arr => arr.filter(Boolean));
+      }
+
+      // ============================================================
+      // LOGIN & SWITCHING
+      // ============================================================
+      function populateLoginAccounts() {
+        const sel = $('login-account');
+        sel.innerHTML = `<option value="admin">إدارة الشركة (صاحب العمل)</option>` +
+          db.technicians.filter(t => t.active).map(t => `<option value="${t.id}">فني صيانة: ${esc(t.name)}</option>`).join('');
+      }
+
+      function setSession(next) {
+        session = next;
+        $('screen-login').classList.toggle('hidden', !!session);
+        $('screen-admin').classList.toggle('hidden', !session || session.role !== 'admin');
+        $('screen-tech').classList.toggle('hidden', !session || session.role !== 'tech');
+        $('btn-logout').classList.toggle('hidden', !session);
+        $('quick-switch-admin').classList.toggle('hidden', !session);
+        $('quick-switch-tech').classList.toggle('hidden', !session);
+        renderCurrent();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      $('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const acct = $('login-account').value;
+        const pin = $('login-pin').value.trim();
+        const err = $('login-error');
+        err.classList.add('hidden');
+        if (acct === 'admin') {
+          if (pin !== String(db.settings.adminPin)) {
+            err.textContent = 'رمز الدخول غير صحيح (الافتراضي: 1234)';
+            err.classList.remove('hidden'); return;
+          }
+          setSession({ role: 'admin' });
+        } else {
+          const t = getTech(acct);
+          if (!t || pin !== String(t.pin)) {
+            err.textContent = 'رمز دخول الفني غير صحيح';
+            err.classList.remove('hidden'); return;
+          }
+          setSession({ role: 'tech', techId: t.id });
+        }
+        $('login-pin').value = '';
+      });
+
+      $('demo-admin-btn').addEventListener('click', () => setSession({ role: 'admin' }));
+      $('demo-tech-btn').addEventListener('click', () => {
+        const t = db.technicians.find(x => x.active) || db.technicians[0];
+        if (t) setSession({ role: 'tech', techId: t.id });
+      });
+      $('quick-switch-admin').addEventListener('click', () => setSession({ role: 'admin' }));
+      $('quick-switch-tech').addEventListener('click', () => {
+        const t = db.technicians.find(x => x.active) || db.technicians[0];
+        if (t) { activeTechJobId = null; setSession({ role: 'tech', techId: t.id }); }
+      });
+      $('btn-logout').addEventListener('click', () => { activeTechJobId = null; populateLoginAccounts(); setSession(null); });
+
+      function renderCurrent() {
+        $('hdr-company').textContent = db.settings.companyName;
+        if (!session) {
+          $('hdr-session').textContent = 'صيانة المطابخ والرخام · آيفون وأندرويد';
+          populateLoginAccounts();
+          return;
+        }
+        if (session.role === 'admin') {
+          $('hdr-session').textContent = 'واجهة الإدارة (صاحب الشركة)';
+          $('quick-switch-admin').classList.add('nav-active');
+          $('quick-switch-tech').classList.remove('nav-active');
+          renderAdmin();
+        } else {
+          const t = getTech(session.techId);
+          $('hdr-session').textContent = `تطبيق الفني · ${t ? t.name : ''}`;
+          $('quick-switch-tech').classList.add('nav-active');
+          $('quick-switch-admin').classList.remove('nav-active');
+          renderTech();
+        }
+      }
+
+      // ============================================================
+      // ADMIN DASHBOARD
+      // ============================================================
+      document.querySelectorAll('.admin-tab').forEach(b => {
+        b.addEventListener('click', () => {
+          adminTab = b.dataset.atab;
+          document.querySelectorAll('.admin-tab').forEach(x => x.classList.toggle('nav-active', x === b));
+          ['overview', 'jobs', 'map', 'techs', 'chat', 'reports', 'settings'].forEach(t => $('atab-' + t).classList.toggle('hidden', t !== adminTab));
+          renderAdmin();
+        });
+      });
+
+      function techStats(t) {
+        const mine = db.jobs.filter(j => j.techId === t.id);
+        return {
+          active: mine.filter(j => ['new', 'en_route', 'in_progress', 'rejected'].includes(j.status)).length,
+          pending: mine.filter(j => j.status === 'pending_approval').length,
+          approved: mine.filter(j => j.status === 'approved').length,
+          kitchens: mine.filter(j => j.category === 'مطبخ').length,
+          marbles: mine.filter(j => j.category === 'رخام').length
+        };
+      }
+
+      function renderAdmin() {
+        const pending = db.jobs.filter(j => j.status === 'pending_approval');
+        const pb = $('badge-pending');
+        pb.textContent = String(pending.length);
+        pb.classList.toggle('hidden', pending.length === 0);
+
+        const cu = unreadForAdmin();
+        const cb = $('badge-chat');
+        if (cb) { cb.textContent = String(cu); cb.classList.toggle('hidden', cu === 0); }
+
+        if (adminTab === 'overview') renderAdminOverview(pending);
+        else if (adminTab === 'jobs') renderAdminJobs();
+        else if (adminTab === 'map') renderAdminMap();
+        else if (adminTab === 'techs') renderAdminTechs();
+        else if (adminTab === 'chat') renderAdminChat();
+        else if (adminTab === 'reports') renderAdminReports();
+        else if (adminTab === 'settings') renderAdminSettings();
+      }
+
+      function renderAdminOverview(pending) {
+        const total = db.jobs.length;
+        const activeCount = db.jobs.filter(j => ['new', 'en_route', 'in_progress'].includes(j.status)).length;
+        const approvedCount = db.jobs.filter(j => j.status === 'approved').length;
+
+        $('admin-kpis').innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">إجمالي الطلبات</div>
+            <div class="text-2xl font-bold num mt-1">${total}</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">قيد التنفيذ</div>
+            <div class="text-2xl font-bold num mt-1" style="color: var(--info);">${activeCount}</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">بانتظار الاعتماد</div>
+            <div class="text-2xl font-bold num mt-1" style="color: var(--accent);">${pending.length}</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">مكتملة ومعتمدة</div>
+            <div class="text-2xl font-bold num mt-1" style="color: var(--ok);">${approvedCount}</div>
+          </div>`;
+
+        const pList = $('ov-pending-list');
+        if (!pending.length) {
+          pList.innerHTML = '<div class="p-6 text-center text-xs text-[var(--muted-foreground)] rounded-xl bg-[var(--background)] border border-[var(--border)]">لا توجد طلبات بانتظار المراجعة حالياً ✓</div>';
+        } else {
+          pList.innerHTML = pending.map(j => {
+            const t = getTech(j.techId);
+            return `
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-between gap-3 flex-wrap">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold">${esc(j.clientName)} <span class="text-[var(--muted-foreground)] font-normal">(${esc(j.id)})</span></div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">الفني: ${esc(t ? t.name : '—')} · ${esc(j.category)} · ${esc(j.scheduledTime)}</div>
+                </div>
+                <button type="button" data-rev-job="${j.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer" style="background: var(--accent);">مراجعة واعتماد</button>
+              </div>`;
+          }).join('');
+          pList.querySelectorAll('[data-rev-job]').forEach(b => b.addEventListener('click', () => openReviewModal(b.dataset.revJob)));
+        }
+
+        $('ov-tech-status').innerHTML = db.technicians.map(t => {
+          const activeJob = db.jobs.find(j => j.techId === t.id && j.status === 'in_progress');
+          const routeJob = db.jobs.find(j => j.techId === t.id && j.status === 'en_route');
+          const stText = activeJob ? `يعمل عند ${activeJob.clientName}` : routeJob ? `في الطريق لـ ${routeJob.clientName}` : 'متاح لاستلام مهام';
+          const dotColor = activeJob ? 'var(--brand)' : routeJob ? 'var(--accent)' : 'var(--ok)';
+          return `
+            <div class="p-2.5 rounded-xl border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${dotColor};"></span>
+                <div class="min-w-0">
+                  <div class="font-bold truncate">${esc(t.name)}</div>
+                  <div class="text-[var(--muted-foreground)] truncate">${esc(stText)}</div>
+                </div>
+              </div>
+              <button type="button" data-impersonate="${t.id}" class="px-2 py-1 rounded-lg border border-[var(--border)] cursor-pointer hover:opacity-80 shrink-0">عرض</button>
+            </div>`;
+        }).join('');
+        $('ov-tech-status').querySelectorAll('[data-impersonate]').forEach(b => {
+          b.addEventListener('click', () => { activeTechJobId = null; setSession({ role: 'tech', techId: b.dataset.impersonate }); });
+        });
+      }
+
+      function renderAdminJobs() {
+        const q = ($('job-search').value || '').trim().toLowerCase();
+        const stF = $('job-filter-status').value;
+        const catF = $('job-filter-cat').value;
+        const list = db.jobs.filter(j => {
+          if (stF !== 'all' && j.status !== stF) return false;
+          if (catF !== 'all' && j.category !== catF) return false;
+          if (!q) return true;
+          return [j.id, j.clientName, j.clientPhone, j.address, j.description].some(v => String(v || '').toLowerCase().includes(q));
+        });
+
+        const wrap = $('admin-jobs-list');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد طلبات مطابقة</div>';
+          return;
+        }
+        wrap.innerHTML = list.map(j => {
+          const t = getTech(j.techId);
+          return `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold num text-[var(--muted-foreground)]">${esc(j.id)}</span>
+                  <span class="text-sm font-bold">${esc(j.clientName)}</span>
+                  ${statusBadge(j.status)}
+                  ${j.priority === 'عاجل' ? '<span class="badge" style="background:var(--danger-soft);color:var(--danger);">عاجل</span>' : ''}
+                  <span class="badge border border-[var(--border)]">${esc(j.category)}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(j.address)}</div>
+                <div class="text-xs">الفني: <strong>${esc(t ? t.name : 'غير معيّن')}</strong> · الموعد: ${esc(j.scheduledTime)} · قطع الغيار: <strong class="num">${(j.parts || []).length}</strong></div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                <a href="${mapsUrl(j)}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] hover:opacity-85">خرائط Google</a>
+                <button type="button" data-rev-job="${j.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer" style="background: var(--brand);">تفاصيل / مراجعة</button>
+              </div>
+            </div>`;
+        }).join('');
+        wrap.querySelectorAll('[data-rev-job]').forEach(b => b.addEventListener('click', () => openReviewModal(b.dataset.revJob)));
+      }
+
+      ['job-search', 'job-filter-status', 'job-filter-cat'].forEach(id => {
+        $(id).addEventListener('input', renderAdminJobs);
+        $(id).addEventListener('change', renderAdminJobs);
+      });
+
+      function renderAdminMap() {
+        const svg = $('live-map-svg');
+        const minLat = 29.94, maxLat = 30.10, minLng = 31.17, maxLng = 31.48;
+        const px = lng => 40 + ((Math.max(minLng, Math.min(maxLng, lng)) - minLng) / (maxLng - minLng)) * 620;
+        const py = lat => 380 - ((Math.max(minLat, Math.min(maxLat, lat)) - minLat) / (maxLat - minLat)) * 340;
+
+        let inner = `
+          <rect x="0" y="0" width="700" height="420" fill="rgba(15,118,110,0.04)"/>
+          <path d="M 195 0 C 185 110, 210 210, 175 310 C 165 350, 175 390, 170 420" fill="none" stroke="rgba(29,78,216,0.22)" stroke-width="14"/>
+          <path d="M 0 190 L 700 175 M 0 280 L 700 260 M 320 0 L 340 420 M 510 0 L 530 420" stroke="rgba(128,128,128,0.16)" stroke-width="1.5" stroke-dasharray="6,6"/>
+          <text x="120" y="65" fill="rgba(100,116,139,0.7)" font-size="12" font-weight="600">المهندسين / الجيزة</text>
+          <text x="360" y="88" fill="rgba(100,116,139,0.7)" font-size="12" font-weight="600">مدينة نصر</text>
+          <text x="530" y="190" fill="rgba(100,116,139,0.7)" font-size="12" font-weight="600">التجمع الخامس</text>
+          <text x="235" y="340" fill="rgba(100,116,139,0.7)" font-size="12" font-weight="600">المعادي</text>
+        `;
+
+        const activeJobs = db.jobs.filter(j => j.status !== 'approved');
+        const pinItems = [];
+
+        db.technicians.forEach(t => {
+          const x = px(t.lng || 31.25), y = py(t.lat || 30.04);
+          inner += `<g class="map-pin" data-kind="tech" data-id="${t.id}" style="cursor:pointer;">
+            <circle cx="${x}" cy="${y}" r="18" fill="rgba(15,118,110,0.16)"/>
+            <circle cx="${x}" cy="${y}" r="10" fill="#0f766e" stroke="#fff" stroke-width="2.5"/>
+            <text x="${x}" y="${y + 24}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">فني: ${esc(t.name.split(' ')[0])}</text>
+          </g>`;
+          pinItems.push({ title: `فني: ${t.name}`, sub: t.specialty, url: `https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}`, color: 'var(--brand)' });
+        });
+
+        activeJobs.forEach(j => {
+          const x = px(j.lng || 31.26), y = py(j.lat || 30.03);
+          const col = j.status === 'pending_approval' ? '#1d4ed8' : '#b45309';
+          inner += `<g class="map-pin" data-kind="job" data-id="${j.id}" style="cursor:pointer;">
+            <circle cx="${x}" cy="${y}" r="11" fill="${col}" stroke="#fff" stroke-width="2.5"/>
+            <text x="${x}" y="${y - 16}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${esc(j.clientName.split(' ').slice(0,2).join(' '))}</text>
+          </g>`;
+          pinItems.push({ title: j.clientName, sub: `${j.category} · ${STATUS_META[j.status].label}`, url: mapsUrl(j), color: col });
+        });
+
+        svg.innerHTML = inner;
+        svg.querySelectorAll('.map-pin').forEach(g => {
+          g.addEventListener('click', () => {
+            const card = $('map-selected-card');
+            if (g.dataset.kind === 'tech') {
+              const t = getTech(g.dataset.id);
+              card.innerHTML = `<div><strong>فني: ${esc(t.name)}</strong> — ${esc(t.specialty)} (${esc(t.phone)})</div><a href="https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-white font-bold" style="background:var(--brand);">فتح موقعه في Google Maps</a>`;
+            } else {
+              const j = getJob(g.dataset.id);
+              card.innerHTML = `<div><strong>${esc(j.clientName)}</strong> — ${esc(j.address)}</div><div class="flex gap-2"><a href="${mapsUrl(j)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-white font-bold" style="background:var(--accent);">فتح في Google Maps</a><button type="button" id="map-open-rev" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-bold cursor-pointer">تفاصيل الطلب</button></div>`;
+              card.querySelector('#map-open-rev').addEventListener('click', () => openReviewModal(j.id));
+            }
+            card.classList.remove('hidden');
+          });
+        });
+
+        $('map-pins-list').innerHTML = pinItems.map(p => `
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color};"></span>
+              <div class="min-w-0">
+                <div class="font-bold truncate">${esc(p.title)}</div>
+                <div class="text-[var(--muted-foreground)] truncate">${esc(p.sub)}</div>
+              </div>
+            </div>
+            <a href="${p.url}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg border border-[var(--border)] shrink-0 font-semibold hover:opacity-80">Maps</a>
+          </div>`).join('');
+      }
+
+      function renderAdminTechs() {
+        $('techs-cards').innerHTML = db.technicians.map(t => {
+          const st = techStats(t);
+          return `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold">${esc(t.name)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(t.specialty)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] num mt-0.5">${esc(t.phone)} · PIN: ${esc(t.pin)}</div>
+                </div>
+                <span class="badge" style="background:${t.active ? 'var(--ok-soft)' : 'var(--danger-soft)'};color:${t.active ? 'var(--ok)' : 'var(--danger)'};">${t.active ? 'نشط' : 'موقوف'}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div><div class="text-[var(--muted-foreground)]">نشطة</div><div class="font-bold num mt-0.5" style="color:var(--info);">${st.active}</div></div>
+                <div><div class="text-[var(--muted-foreground)]">بانتظار</div><div class="font-bold num mt-0.5" style="color:var(--accent);">${st.pending}</div></div>
+                <div><div class="text-[var(--muted-foreground)]">مكتملة</div><div class="font-bold num mt-0.5" style="color:var(--ok);">${st.approved}</div></div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-xs">
+                <a href="tel:${esc(t.phone)}" class="py-2 rounded-xl text-center font-bold border border-[var(--border)] hover:opacity-85">اتصال</a>
+                <a href="${waUrl(t.phone)}" target="_blank" rel="noopener" class="py-2 rounded-xl text-center font-bold text-white hover:opacity-90" style="background: var(--ok);">واتساب</a>
+                <button type="button" data-chat-tech="${t.id}" class="py-2 rounded-xl text-center font-bold text-white cursor-pointer hover:opacity-90" style="background: var(--info);">محادثة</button>
+              </div>
+              <button type="button" data-open-tech="${t.id}" class="w-full py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] cursor-pointer hover:opacity-85">فتح تطبيق الفني</button>
+            </div>`;
+        }).join('');
+
+        $('techs-cards').querySelectorAll('[data-chat-tech]').forEach(b => {
+          b.addEventListener('click', () => {
+            activeChatTechId = b.dataset.chatTech;
+            adminTab = 'chat';
+            document.querySelectorAll('.admin-tab').forEach(x => x.classList.toggle('nav-active', x.dataset.atab === 'chat'));
+            ['overview', 'jobs', 'map', 'techs', 'chat', 'reports', 'settings'].forEach(k => $('atab-' + k).classList.toggle('hidden', k !== 'chat'));
+            renderAdmin();
+          });
+        });
+        $('techs-cards').querySelectorAll('[data-open-tech]').forEach(b => {
+          b.addEventListener('click', () => { activeTechJobId = null; setSession({ role: 'tech', techId: b.dataset.openTech }); });
+        });
+      }
+
+      $('form-add-tech').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = $('t-name').value.trim();
+        const phone = $('t-phone').value.trim();
+        const pin = $('t-pin').value.trim();
+        if (!name || !phone || !pin) return;
+        db.technicians.push({
+          id: 't' + Date.now().toString().slice(-5),
+          name, phone,
+          specialty: $('t-spec').value,
+          pin, active: true,
+          lat: 30.02 + Math.random() * 0.06, lng: 31.22 + Math.random() * 0.18
+        });
+        saveDB();
+        $('form-add-tech').reset();
+        renderAdminTechs();
+        toast(`تم إنشاء حساب الفني ${name}`);
+      });
+
+      function renderAdminReports() {
+        const kitchens = db.jobs.filter(j => j.category === 'مطبخ').length;
+        const marbles = db.jobs.filter(j => j.category === 'رخام').length;
+        const approved = db.jobs.filter(j => j.status === 'approved').length;
+        const openJobs = db.jobs.length - approved;
+        $('rep-kpis').innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4"><div class="text-xs text-[var(--muted-foreground)]">طلبات المطابخ</div><div class="text-2xl font-bold num mt-1">${kitchens}</div></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4"><div class="text-xs text-[var(--muted-foreground)]">طلبات الرخام</div><div class="text-2xl font-bold num mt-1">${marbles}</div></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4"><div class="text-xs text-[var(--muted-foreground)]">مكتملة ومعتمدة</div><div class="text-2xl font-bold num mt-1" style="color:var(--ok);">${approved}</div></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4"><div class="text-xs text-[var(--muted-foreground)]">طلبات مفتوحة</div><div class="text-2xl font-bold num mt-1" style="color:var(--accent);">${openJobs}</div></div>`;
+
+        $('rep-tech-rows').innerHTML = db.technicians.map(t => {
+          const st = techStats(t);
+          return `
+            <tr>
+              <td class="p-3 font-bold">${esc(t.name)}</td>
+              <td class="p-3 text-[var(--muted-foreground)]">${esc(t.specialty)}</td>
+              <td class="p-3 text-center num font-semibold">${st.active}</td>
+              <td class="p-3 text-center num font-semibold">${st.pending}</td>
+              <td class="p-3 text-center num font-bold" style="color:var(--ok);">${st.approved}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      $('btn-print-report').addEventListener('click', () => {
+        $('print-area').innerHTML = `
+          <div dir="rtl" style="font-family:sans-serif;max-width:780px;margin:0 auto;">
+            <h1 style="font-size:20px;margin-bottom:4px;">${esc(db.settings.companyName)} — تقرير إنجاز الصيانة</h1>
+            <p style="font-size:12px;color:#555;margin-bottom:16px;">تاريخ التقرير: ${new Date().toLocaleDateString('ar-EG')}</p>
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
+              <thead><tr><th style="border:1px solid #ccc;padding:7px;">رقم</th><th style="border:1px solid #ccc;padding:7px;">العميل</th><th style="border:1px solid #ccc;padding:7px;">النوع</th><th style="border:1px solid #ccc;padding:7px;">الفني</th><th style="border:1px solid #ccc;padding:7px;">الحالة</th><th style="border:1px solid #ccc;padding:7px;">الملاحظات</th></tr></thead>
+              <tbody>${db.jobs.map(j => `<tr><td style="border:1px solid #ccc;padding:6px;">${esc(j.id)}</td><td style="border:1px solid #ccc;padding:6px;">${esc(j.clientName)}</td><td style="border:1px solid #ccc;padding:6px;">${esc(j.category)}</td><td style="border:1px solid #ccc;padding:6px;">${esc((getTech(j.techId)||{}).name||'—')}</td><td style="border:1px solid #ccc;padding:6px;">${esc(STATUS_META[j.status].label)}</td><td style="border:1px solid #ccc;padding:6px;">${esc(j.techNotes||'—')}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>`;
+        window.print();
+      });
+
+      $('btn-export-csv').addEventListener('click', () => {
+        const rows = [['رقم الطلب', 'العميل', 'الهاتف', 'العنوان', 'النوع', 'الفني', 'الحالة', 'قطع الغيار', 'ملاحظات الفني']];
+        db.jobs.forEach(j => {
+          const partsTxt = (j.parts || []).map(p => `${p.name} (${p.qty})`).join(' + ');
+          rows.push([j.id, j.clientName, j.clientPhone, j.address, j.category, (getTech(j.techId)||{}).name||'', STATUS_META[j.status].label, partsTxt, j.techNotes || '']);
+        });
+        const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = 'siyanah_alamiya_report.csv';
+        a.click();
+        toast('تم تصدير التقرير بصيغة CSV');
+      });
+
+      function renderAdminSettings() {
+        $('set-company').value = db.settings.companyName;
+        $('set-phone').value = db.settings.companyPhone;
+        $('set-admin-pin').value = db.settings.adminPin;
+        $('set-tech-create').checked = !!db.settings.allowTechCreateJob;
+      }
+
+      $('btn-save-settings').addEventListener('click', () => {
+        db.settings.companyName = $('set-company').value.trim() || 'صيانة العالمية';
+        db.settings.companyPhone = $('set-phone').value.trim();
+        db.settings.adminPin = $('set-admin-pin').value.trim() || '1234';
+        db.settings.allowTechCreateJob = $('set-tech-create').checked;
+        saveDB(); renderCurrent();
+        toast('تم حفظ الإعدادات وتطبيق الصلاحيات فوراً');
+      });
+
+      $('btn-reset-demo').addEventListener('click', () => {
+        db = seedDB(); saveDB(); renderCurrent();
+        toast('تم استعادة بيانات التجربة');
+      });
+
+      // ============================================================
+      // CREATE JOB MODAL
+      // ============================================================
+      function openNewJobModal() {
+        $('form-job').reset();
+        $('j-time').value = 'اليوم - 3:00 م';
+        $('j-tech').innerHTML = db.technicians.filter(t => t.active).map(t => `<option value="${t.id}">${esc(t.name)} (${esc(t.specialty)})</option>`).join('');
+        $('j-tech-wrap').classList.toggle('hidden', session && session.role === 'tech');
+        openModal('modal-job');
+      }
+
+      $('btn-new-job').addEventListener('click', openNewJobModal);
+      $('btn-new-job-ov').addEventListener('click', openNewJobModal);
+      $('tech-btn-new-job').addEventListener('click', openNewJobModal);
+
+      $('form-job').addEventListener('submit', async e => {
+        e.preventDefault();
+        const mapsRaw = $('j-maps').value.trim();
+        let lat = 30.03 + (Math.random() - 0.5) * 0.08;
+        let lng = 31.30 + (Math.random() - 0.5) * 0.18;
+        const coordMatch = mapsRaw.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+        if (coordMatch) { lat = Number(coordMatch[1]); lng = Number(coordMatch[2]); }
+        const photos = await compressImages($('j-photos').files);
+        const job = {
+          id: 'SA-' + (101 + db.jobs.length + Math.floor(Math.random() * 10)),
+          clientName: $('j-client').value.trim(),
+          clientPhone: $('j-phone').value.trim(),
+          address: $('j-address').value.trim(),
+          lat, lng,
+          mapsUrl: mapsRaw.startsWith('http') ? mapsRaw : '',
+          mapsQuery: $('j-address').value.trim(),
+          category: $('j-cat').value,
+          priority: $('j-priority').value,
+          scheduledTime: $('j-time').value.trim() || 'اليوم',
+          description: $('j-desc').value.trim(),
+          techId: session.role === 'tech' ? session.techId : $('j-tech').value,
+          status: 'new',
+          createdAt: Date.now(), startedAt: null, finishedAt: null, approvedAt: null,
+          issuePhotos: photos, beforePhotos: [], afterPhotos: [],
+          parts: [], techNotes: '', adminNotes: '',
+          createdBy: session.role
+        };
+        db.jobs.unshift(job);
+        saveDB();
+        closeModal('modal-job');
+        renderCurrent();
+        toast(`تم إنشاء الطلب ${job.id} وتحويله فوراً للفني`);
+      });
+
+      // ============================================================
+      // ADMIN REVIEW & APPROVAL + PRINT REPORT
+      // ============================================================
+      function openReviewModal(jobId) {
+        const j = getJob(jobId);
+        if (!j) return;
+        $('rev-title').textContent = `مراجعة الطلب ${j.id} — ${j.clientName}`;
+        const photoGrid = (arr, title) => arr && arr.length ? `
+          <div>
+            <div class="font-bold mb-1.5">${title} (${arr.length})</div>
+            <div class="flex flex-wrap gap-2">${arr.map(src => `<img src="${src}" class="w-20 h-20 rounded-xl object-cover border border-[var(--border)] cursor-pointer rev-photo" />`).join('')}</div>
+          </div>` : '';
+
+        $('rev-body').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+            <div class="flex items-center gap-2 flex-wrap">${statusBadge(j.status)} <span class="badge border border-[var(--border)]">${esc(j.category)}</span></div>
+            <div class="flex gap-1.5">
+              <a href="${mapsUrl(j)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold">Google Maps</a>
+              <button type="button" id="rev-print" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer">طباعة تقرير</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div><strong>العميل:</strong> ${esc(j.clientName)} (${esc(j.clientPhone)})</div>
+            <div><strong>العنوان:</strong> ${esc(j.address)}</div>
+            <div><strong>بدء المهمة:</strong> ${fmtDateTime(j.startedAt)}</div>
+            <div><strong>إنهاء المهمة:</strong> ${fmtDateTime(j.finishedAt)}</div>
+            <div class="sm:col-span-2"><strong>وصف العطل:</strong> ${esc(j.description)}</div>
+            ${j.techNotes ? `<div class="sm:col-span-2"><strong>ملاحظات الفني:</strong> ${esc(j.techNotes)}</div>` : ''}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="font-bold shrink-0">تغيير الفني:</label>
+            <select id="rev-reassign" class="inp max-w-xs">${db.technicians.map(x => `<option value="${x.id}" ${x.id===j.techId?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+            <button type="button" id="rev-reassign-btn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-bold cursor-pointer">تحديث</button>
+          </div>
+
+          ${photoGrid(j.issuePhotos, 'صور البلاغ الأولية')}
+          ${photoGrid(j.beforePhotos, 'صور قبل الصيانة')}
+          ${photoGrid(j.afterPhotos, 'صور بعد الصيانة')}
+          ${(!j.beforePhotos.length && !j.afterPhotos.length) ? '<div class="text-[var(--muted-foreground)] italic">لم يرفع الفني صور قبل/بعد حتى الآن.</div>' : ''}
+
+          <div class="rounded-xl border border-[var(--border)] overflow-hidden">
+            <table class="w-full text-right">
+              <thead style="background:var(--background);"><tr><th class="p-2">قطعة الغيار / المادة المستخدمة</th><th class="p-2 text-center">الكمية</th></tr></thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                ${(j.parts && j.parts.length) ? j.parts.map(p => `<tr><td class="p-2">${esc(p.name)}</td><td class="p-2 text-center num">${p.qty}</td></tr>`).join('') : '<tr><td colspan="2" class="p-3 text-center text-[var(--muted-foreground)]">لا توجد قطع غيار مسجلة</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">ملاحظة الإدارة للفني</label>
+            <input id="rev-admin-note" type="text" class="inp" value="${esc(j.adminNotes || '')}" placeholder="مثال: ممتاز / يرجى رفع صورة أوضح بعد التلميع" />
+          </div>
+
+          <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[var(--border)]">
+            ${j.status !== 'approved' ? `<button type="button" id="rev-reject" class="px-4 py-2 rounded-xl font-bold cursor-pointer" style="background:var(--danger-soft);color:var(--danger);">إعادة للفني للتعديل</button>` : ''}
+            ${j.status !== 'approved' ? `<button type="button" id="rev-approve" class="px-5 py-2 rounded-xl font-bold text-white cursor-pointer" style="background:var(--ok);">اعتماد وإنهاء الطلب ✓</button>` : `<span class="badge" style="background:var(--ok-soft);color:var(--ok);">تم الاعتماد في ${fmtDateTime(j.approvedAt)}</span>`}
+          </div>`;
+
+        $('rev-body').querySelectorAll('.rev-photo').forEach(img => img.addEventListener('click', () => previewPhoto(img.src)));
+        $('rev-reassign-btn').addEventListener('click', () => {
+          j.techId = $('rev-reassign').value;
+          saveDB(); renderAdmin();
+          toast('تم تحويل الطلب للفني الجديد');
+        });
+        const rej = $('rev-reject');
+        if (rej) rej.addEventListener('click', () => {
+          j.adminNotes = $('rev-admin-note').value.trim();
+          j.status = 'rejected';
+          saveDB(); closeModal('modal-review'); renderAdmin();
+          toast('تم إعادة الطلب للفني مع ملاحظتك');
+        });
+        const app = $('rev-approve');
+        if (app) app.addEventListener('click', () => {
+          j.adminNotes = $('rev-admin-note').value.trim();
+          j.status = 'approved';
+          j.approvedAt = Date.now();
+          saveDB(); closeModal('modal-review'); renderAdmin();
+          toast(`تم اعتماد الطلب ${j.id} بنجاح`);
+        });
+        $('rev-print').addEventListener('click', () => printJobReport(j));
+        openModal('modal-review');
+      }
+
+      function printJobReport(j) {
+        const t = getTech(j.techId);
+        $('print-area').innerHTML = `
+          <div dir="rtl" style="font-family:sans-serif;max-width:740px;margin:0 auto;">
+            <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:14px;">
+              <div><h1 style="font-size:20px;margin:0;">${esc(db.settings.companyName)}</h1><div style="font-size:12px;color:#555;">هاتف: ${esc(db.settings.companyPhone)}</div></div>
+              <div style="text-align:left;font-size:12px;"><strong>تقرير إنجاز صيانة</strong><div>رقم: ${esc(j.id)}</div><div>التاريخ: ${new Date().toLocaleDateString('ar-EG')}</div></div>
+            </div>
+            <div style="font-size:13px;line-height:1.9;margin-bottom:14px;">
+              <div><strong>العميل:</strong> ${esc(j.clientName)} — ${esc(j.clientPhone)}</div>
+              <div><strong>العنوان:</strong> ${esc(j.address)}</div>
+              <div><strong>الفني المنفذ:</strong> ${esc(t ? t.name : '—')} | <strong>نوع الصيانة:</strong> ${esc(j.category)}</div>
+              <div><strong>وصف العطل:</strong> ${esc(j.description)}</div>
+              <div><strong>الحالة:</strong> ${esc(STATUS_META[j.status].label)}</div>
+              ${j.techNotes ? `<div><strong>تقرير الفني:</strong> ${esc(j.techNotes)}</div>` : ''}
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
+              <thead><tr><th style="border:1px solid #ccc;padding:7px;text-align:right;">قطعة الغيار / المادة المستخدمة</th><th style="border:1px solid #ccc;padding:7px;">الكمية</th></tr></thead>
+              <tbody>
+                ${(j.parts && j.parts.length) ? j.parts.map(p=>`<tr><td style="border:1px solid #ccc;padding:7px;">${esc(p.name)}</td><td style="border:1px solid #ccc;padding:7px;text-align:center;">${p.qty}</td></tr>`).join('') : '<tr><td colspan="2" style="border:1px solid #ccc;padding:7px;text-align:center;">لا توجد قطع غيار مسجلة</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+        window.print();
+      }
+
+      // ============================================================
+      // CALL, WHATSAPP, LIVE TEXT CHAT & VOICE NOTES (MediaRecorder)
+      // ============================================================
+      function toggleVoiceRecord(techId, sender, btnEl) {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          toast('التسجيل الصوتي غير مدعوم هنا — استخدم زر «اتصال» أو «واتساب» للمكالمات');
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+          recChunks = [];
+          recTargetTechId = techId;
+          const opts = MediaRecorder.isTypeSupported('audio/webm') ? { mimeType: 'audio/webm' } : undefined;
+          mediaRecorder = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(tr => tr.stop());
+            const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              db.messages.push({
+                id: 'm' + Date.now(),
+                techId: recTargetTechId,
+                sender,
+                text: '',
+                audio: reader.result,
+                ts: Date.now(),
+                readByAdmin: sender === 'admin',
+                readByTech: sender === 'tech'
+              });
+              saveDB();
+              toast('تم إرسال الرسالة الصوتية');
+              renderCurrent();
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          if (btnEl) {
+            btnEl.textContent = '⏹ إيقاف وإرسال';
+            btnEl.style.background = 'var(--danger)';
+            btnEl.style.color = '#fff';
+          }
+          toast('جاري التسجيل... اضغط مرة أخرى للإرسال');
+        }).catch(() => {
+          toast('اسمح بصلاحية المايكروفون لتسجيل رسالة صوتية (أو استخدم اتصال / واتساب)');
+        });
+      }
+
+      function renderMessageBubbles(msgs, selfSender) {
+        if (!msgs.length) {
+          return '<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد رسائل بعد — ابدأ المحادثة أو أرسل رسالة صوتية</div>';
+        }
+        return msgs.map(m => {
+          const isMe = m.sender === selfSender;
+          return `
+            <div class="flex ${isMe ? 'justify-start' : 'justify-end'}">
+              <div class="max-w-[82%] rounded-2xl px-3 py-2 text-xs space-y-1 border" style="${isMe ? 'background: var(--brand); color: #fff; border-color: var(--brand);' : 'background: var(--background); color: var(--foreground); border-color: var(--border);'}">
+                ${m.text ? `<div class="leading-5">${esc(m.text)}</div>` : ''}
+                ${m.audio ? `<audio controls src="${m.audio}" class="w-52 max-w-full h-9"></audio>` : ''}
+                <div class="text-xs opacity-75 num text-left">${fmtDateTime(m.ts)}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderAdminChat() {
+        if (!activeChatTechId && db.technicians[0]) activeChatTechId = db.technicians[0].id;
+        $('admin-chat-tech-list').innerHTML = db.technicians.map(t => {
+          const u = unreadForAdmin(t.id);
+          const sel = t.id === activeChatTechId;
+          return `
+            <button type="button" data-pick-chat="${t.id}" class="w-full p-2.5 rounded-xl border text-right flex items-center justify-between gap-2 text-xs cursor-pointer transition" style="${sel ? 'background: var(--brand-soft); border-color: var(--brand);' : 'border-color: var(--border); background: var(--background);'}">
+              <div class="min-w-0">
+                <div class="font-bold truncate">${esc(t.name)}</div>
+                <div class="text-[var(--muted-foreground)] num truncate">${esc(t.phone)}</div>
+              </div>
+              ${u > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-xs text-white font-bold" style="background: var(--danger);">${u}</span>` : ''}
+            </button>`;
+        }).join('');
+
+        $('admin-chat-tech-list').querySelectorAll('[data-pick-chat]').forEach(b => {
+          b.addEventListener('click', () => { activeChatTechId = b.dataset.pickChat; renderAdminChat(); });
+        });
+
+        const t = getTech(activeChatTechId);
+        const pane = $('admin-chat-pane');
+        if (!t) { pane.innerHTML = '<div class="text-xs text-[var(--muted-foreground)]">اختر فنياً لبدء المحادثة</div>'; return; }
+
+        let changed = false;
+        const msgs = (db.messages || []).filter(m => m.techId === t.id);
+        msgs.forEach(m => { if (m.sender === 'tech' && !m.readByAdmin) { m.readByAdmin = true; changed = true; } });
+        if (changed) { saveDB(); const cb = $('badge-chat'); const cu = unreadForAdmin(); cb.textContent = String(cu); cb.classList.toggle('hidden', cu === 0); }
+
+        pane.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-[var(--border)]">
+            <div>
+              <div class="text-sm font-bold">${esc(t.name)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] num">${esc(t.specialty)} · ${esc(t.phone)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <a href="tel:${esc(t.phone)}" class="px-3 py-1.5 rounded-xl font-bold border border-[var(--border)] hover:opacity-85">📞 اتصال مباشر</a>
+              <a href="${waUrl(t.phone)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl font-bold text-white hover:opacity-90" style="background: var(--ok);">واتساب صوت/شات</a>
+            </div>
+          </div>
+          <div id="admin-chat-msgs" class="flex-1 overflow-y-auto py-3 space-y-2 max-h-[340px]">${renderMessageBubbles(msgs, 'admin')}</div>
+          <form id="admin-chat-form" class="pt-3 border-t border-[var(--border)] flex items-center gap-2">
+            <input id="admin-chat-input" type="text" class="inp flex-1" placeholder="اكتب رسالة للفني..." />
+            <button type="button" id="admin-chat-voice" class="px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] cursor-pointer shrink-0">🎤 صوت</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer shrink-0" style="background: var(--brand);">إرسال</button>
+          </form>`;
+
+        const msgBox = $('admin-chat-msgs');
+        msgBox.scrollTop = msgBox.scrollHeight;
+        $('admin-chat-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const txt = $('admin-chat-input').value.trim();
+          if (!txt) return;
+          db.messages.push({ id: 'm' + Date.now(), techId: t.id, sender: 'admin', text: txt, audio: '', ts: Date.now(), readByAdmin: true, readByTech: false });
+          saveDB(); renderAdminChat();
+        });
+        $('admin-chat-voice').addEventListener('click', function () { toggleVoiceRecord(t.id, 'admin', this); });
+      }
+
+      // ============================================================
+      // TECHNICIAN MOBILE APP
+      // ============================================================
+      document.querySelectorAll('.tech-tab').forEach(b => {
+        b.addEventListener('click', () => {
+          activeTechJobId = null;
+          techTab = b.dataset.ttab;
+          document.querySelectorAll('.tech-tab').forEach(x => x.classList.toggle('active', x === b));
+          renderTech();
+        });
+      });
+
+      function renderTech() {
+        const t = getTech(session.techId);
+        if (!t) return;
+        $('tech-hello').textContent = `مرحباً، ${t.name}`;
+        $('tech-sub').textContent = `${t.specialty} · ${db.settings.companyName}`;
+        $('tech-btn-new-job').classList.toggle('hidden', !db.settings.allowTechCreateJob);
+
+        const tu = unreadForTech(t.id);
+        const tb = $('tech-chat-badge');
+        if (tb) { tb.textContent = String(tu); tb.classList.toggle('hidden', tu === 0); }
+
+        ['today', 'chat', 'history', 'stats', 'job-detail'].forEach(k => $('ttab-' + k).classList.add('hidden'));
+
+        if (activeTechJobId) {
+          $('ttab-job-detail').classList.remove('hidden');
+          renderTechJobDetail(activeTechJobId);
+          return;
+        }
+
+        $('ttab-' + techTab).classList.remove('hidden');
+        if (techTab === 'today') renderTechToday(t);
+        else if (techTab === 'chat') renderTechChat(t);
+        else if (techTab === 'history') renderTechHistory(t);
+        else if (techTab === 'stats') renderTechStats(t);
+      }
+
+      function renderTechChat(t) {
+        const msgs = (db.messages || []).filter(m => m.techId === t.id);
+        let changed = false;
+        msgs.forEach(m => { if (m.sender === 'admin' && !m.readByTech) { m.readByTech = true; changed = true; } });
+        if (changed) { saveDB(); const tb = $('tech-chat-badge'); if (tb) tb.classList.add('hidden'); }
+
+        const wrap = $('ttab-chat');
+        wrap.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2">
+            <div class="text-xs font-bold">التواصل مع الإدارة (${esc(db.settings.companyName)})</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <a href="tel:${esc(db.settings.companyPhone)}" class="py-2 rounded-xl text-center font-bold border border-[var(--border)]">📞 اتصال بالإدارة</a>
+              <a href="${waUrl(db.settings.companyPhone)}" target="_blank" rel="noopener" class="py-2 rounded-xl text-center font-bold text-white" style="background: var(--ok);">واتساب صوت/شات</a>
+            </div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-col gap-3">
+            <div id="tech-chat-msgs" class="space-y-2 max-h-[50vh] overflow-y-auto">${renderMessageBubbles(msgs, 'tech')}</div>
+            <form id="tech-chat-form" class="flex items-center gap-1.5 pt-2 border-t border-[var(--border)]">
+              <input id="tech-chat-input" type="text" class="inp flex-1" placeholder="اكتب رسالة للإدارة..." />
+              <button type="button" id="tech-chat-voice" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] cursor-pointer shrink-0">🎤</button>
+              <button type="submit" class="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer shrink-0" style="background: var(--brand);">إرسال</button>
+            </form>
+          </div>`;
+
+        const box = $('tech-chat-msgs');
+        box.scrollTop = box.scrollHeight;
+        $('tech-chat-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const txt = $('tech-chat-input').value.trim();
+          if (!txt) return;
+          db.messages.push({ id: 'm' + Date.now(), techId: t.id, sender: 'tech', text: txt, audio: '', ts: Date.now(), readByAdmin: false, readByTech: true });
+          saveDB(); renderTechChat(t);
+        });
+        $('tech-chat-voice').addEventListener('click', function () { toggleVoiceRecord(t.id, 'tech', this); });
+      }
+
+      function renderTechJobCard(j) {
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-bold">${esc(j.clientName)}</span>
+                  ${j.priority === 'عاجل' ? '<span class="badge" style="background:var(--danger-soft);color:var(--danger);">عاجل</span>' : ''}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(j.id)} · ${esc(j.category)} · ${esc(j.scheduledTime)}</div>
+              </div>
+              ${statusBadge(j.status)}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${esc(j.address)}</div>
+            <div class="text-xs">${esc(j.description)}</div>
+            ${j.status === 'rejected' && j.adminNotes ? `<div class="p-2 rounded-lg text-xs" style="background:var(--danger-soft);color:var(--danger);">ملاحظة الإدارة: ${esc(j.adminNotes)}</div>` : ''}
+            <div class="flex items-center gap-2 pt-1">
+              <a href="${mapsUrl(j)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] shrink-0">خرائط Google</a>
+              <button type="button" data-open-job="${j.id}" class="flex-1 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style="background: var(--brand);">فتح المهمة</button>
+            </div>
+          </div>`;
+      }
+
+      function renderTechToday(t) {
+        const jobs = db.jobs.filter(j => j.techId === t.id && ['new', 'en_route', 'in_progress', 'rejected', 'pending_approval'].includes(j.status));
+        const wrap = $('ttab-today');
+        if (!jobs.length) {
+          wrap.innerHTML = '<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد مهام نشطة مسندة لك حالياً ✓</div>';
+          return;
+        }
+        wrap.innerHTML = jobs.map(renderTechJobCard).join('');
+        wrap.querySelectorAll('[data-open-job]').forEach(b => b.addEventListener('click', () => { activeTechJobId = b.dataset.openJob; renderTech(); }));
+      }
+
+      function renderTechHistory(t) {
+        const jobs = db.jobs.filter(j => j.techId === t.id && j.status === 'approved');
+        const wrap = $('ttab-history');
+        if (!jobs.length) {
+          wrap.innerHTML = '<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-xs text-[var(--muted-foreground)]">سجل أعمالك المكتملة فارغ حتى الآن</div>';
+          return;
+        }
+        wrap.innerHTML = jobs.map(renderTechJobCard).join('');
+        wrap.querySelectorAll('[data-open-job]').forEach(b => b.addEventListener('click', () => { activeTechJobId = b.dataset.openJob; renderTech(); }));
+      }
+
+      function renderTechStats(t) {
+        const st = techStats(t);
+        $('ttab-stats').innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 text-center"><div class="text-xs text-[var(--muted-foreground)]">مكتملة ومعتمدة</div><div class="text-2xl font-bold num mt-1" style="color:var(--ok);">${st.approved}</div></div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 text-center"><div class="text-xs text-[var(--muted-foreground)]">مهام نشطة</div><div class="text-2xl font-bold num mt-1" style="color:var(--info);">${st.active}</div></div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2 text-xs">
+            <div class="flex justify-between"><span>بانتظار اعتماد الإدارة</span><strong class="num">${st.pending}</strong></div>
+            <div class="flex justify-between"><span>إجمالي صيانة المطابخ</span><strong class="num">${st.kitchens}</strong></div>
+            <div class="flex justify-between"><span>إجمالي صيانة الرخام</span><strong class="num">${st.marbles}</strong></div>
+          </div>`;
+      }
+
+      function renderTechJobDetail(jobId) {
+        const j = getJob(jobId);
+        if (!j) { activeTechJobId = null; renderTech(); return; }
+        const wrap = $('ttab-job-detail');
+        const readonly = j.status === 'approved';
+        const pGrid = (arr, type) => arr && arr.length ? `<div class="flex flex-wrap gap-2 mt-2">${arr.map((s,i)=>`<div class="relative"><img src="${s}" class="w-16 h-16 rounded-xl object-cover border border-[var(--border)] cursor-pointer td-photo"/>${!readonly?`<button type="button" data-rm-ph="${type}:${i}" class="w-5 h-5 rounded-full text-xs text-white absolute -top-1 -left-1 cursor-pointer" style="background:var(--danger);">×</button>`:''}</div>`).join('')}</div>` : '';
+
+        wrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="td-back" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">← رجوع للمهام</button>
+            ${statusBadge(j.status)}
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="text-sm font-bold">${esc(j.clientName)} <span class="text-xs text-[var(--muted-foreground)] font-normal">(${esc(j.id)})</span></div>
+            <div class="text-[var(--muted-foreground)]">${esc(j.address)}</div>
+            <div><strong>العطل:</strong> ${esc(j.description)}</div>
+            ${j.status === 'rejected' && j.adminNotes ? `<div class="p-2 rounded-lg" style="background:var(--danger-soft);color:var(--danger);">ملاحظة الإدارة: ${esc(j.adminNotes)}</div>` : ''}
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="tel:${esc(j.clientPhone)}" class="py-2.5 rounded-xl text-center font-bold border border-[var(--border)]">اتصال: ${esc(j.clientPhone)}</a>
+              <a href="${mapsUrl(j)}" target="_blank" rel="noopener" class="py-2.5 rounded-xl text-center font-bold text-white" style="background: var(--info);">فتح Google Maps</a>
+            </div>
+          </div>
+
+          ${!readonly ? `
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" id="td-enroute" class="py-2.5 rounded-xl font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">في الطريق للعميل</button>
+            <button type="button" id="td-start" class="py-2.5 rounded-xl font-bold text-white cursor-pointer" style="background: var(--brand);">بدء الصيانة الآن</button>
+          </div>` : ''}
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3 text-xs">
+            <div class="font-bold">صور الصيانة (قبل وبعد)</div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">صور قبل الشغل</label>
+              ${!readonly ? `<input id="td-ph-before" type="file" accept="image/*" capture="environment" multiple class="inp" />` : ''}
+              ${pGrid(j.beforePhotos, 'beforePhotos')}
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">صور بعد الشغل</label>
+              ${!readonly ? `<input id="td-ph-after" type="file" accept="image/*" capture="environment" multiple class="inp" />` : ''}
+              ${pGrid(j.afterPhotos, 'afterPhotos')}
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold">قطع الغيار والمواد المستخدمة</div>
+            ${!readonly ? `
+              <div class="flex flex-wrap gap-1">
+                ${PART_PRESETS.map(p => `<button type="button" data-add-preset="${esc(p)}" class="px-2 py-1 rounded-full border border-[var(--border)] cursor-pointer">+ ${esc(p)}</button>`).join('')}
+              </div>
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="td-part-name" type="text" class="inp col-span-6" placeholder="اسم القطعة أو المادة" />
+                <input id="td-part-qty" type="number" min="1" class="inp num col-span-2" value="1" />
+                <button type="button" id="td-part-add" class="col-span-4 py-1.5 rounded-xl font-bold border border-[var(--border)] cursor-pointer">+ إضافة</button>
+              </div>` : ''}
+            <div class="divide-y divide-[var(--border)]">
+              ${(j.parts||[]).map((p,i) => `<div class="py-1.5 flex items-center justify-between"><span>${esc(p.name)}</span><span class="flex items-center gap-2"><strong class="num">عدد ${p.qty}</strong>${!readonly?`<button type="button" data-del-part="${i}" class="w-5 h-5 rounded cursor-pointer" style="color:var(--danger);background:var(--danger-soft);">×</button>`:''}</span></div>`).join('')}
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold">تقرير التنفيذ وإنهاء المهمة</div>
+            <textarea id="td-notes" rows="3" class="inp" placeholder="اكتب ما تم إنجازه وأي ملاحظات للعميل أو الإدارة..." ${readonly?'disabled':''}>${esc(j.techNotes || '')}</textarea>
+            ${!readonly ? `<button type="button" id="td-finish" class="w-full py-2.5 rounded-xl font-bold text-white cursor-pointer" style="background: var(--ok);">إنهاء المهمة وطلب اعتماد الإدارة</button>` : `<div class="text-center font-semibold" style="color:var(--ok);">تم اعتماد هذه المهمة من الإدارة ✓</div>`}
+          </div>`;
+
+        $('td-back').addEventListener('click', () => { activeTechJobId = null; renderTech(); });
+        wrap.querySelectorAll('.td-photo').forEach(img => img.addEventListener('click', () => previewPhoto(img.src)));
+        if (readonly) return;
+
+        $('td-enroute').addEventListener('click', () => {
+          j.status = 'en_route'; saveDB(); renderTechJobDetail(j.id);
+          toast('تم تحديث الحالة: في الطريق للعميل');
+        });
+        $('td-start').addEventListener('click', () => {
+          j.status = 'in_progress';
+          if (!j.startedAt) j.startedAt = Date.now();
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => {
+              const t = getTech(j.techId);
+              if (t) { t.lat = pos.coords.latitude; t.lng = pos.coords.longitude; saveDB(); }
+            }, () => {}, { timeout: 3000 });
+          }
+          saveDB(); renderTechJobDetail(j.id);
+          toast('تم تسجيل وصولك وبداية الصيانة');
+        });
+
+        ['before', 'after'].forEach(kind => {
+          const inp = $('td-ph-' + kind);
+          if (!inp) return;
+          inp.addEventListener('change', async () => {
+            const imgs = await compressImages(inp.files);
+            if (!imgs.length) return;
+            const key = kind === 'before' ? 'beforePhotos' : 'afterPhotos';
+            j[key] = (j[key] || []).concat(imgs);
+            saveDB(); renderTechJobDetail(j.id);
+            toast('تم رفع الصور بنجاح');
+          });
+        });
+
+        wrap.querySelectorAll('[data-rm-ph]').forEach(b => {
+          b.addEventListener('click', () => {
+            const [k, idx] = b.dataset.rmPh.split(':');
+            j[k].splice(Number(idx), 1);
+            saveDB(); renderTechJobDetail(j.id);
+          });
+        });
+
+        wrap.querySelectorAll('[data-add-preset]').forEach(b => {
+          b.addEventListener('click', () => {
+            j.parts.push({ name: b.dataset.addPreset, qty: 1 });
+            saveDB(); renderTechJobDetail(j.id);
+          });
+        });
+
+        $('td-part-add').addEventListener('click', () => {
+          const name = $('td-part-name').value.trim();
+          const qty = Math.max(1, parseInt($('td-part-qty').value, 10) || 1);
+          if (!name) { toast('اكتب اسم القطعة'); return; }
+          j.parts.push({ name, qty });
+          saveDB(); renderTechJobDetail(j.id);
+        });
+
+        wrap.querySelectorAll('[data-del-part]').forEach(b => {
+          b.addEventListener('click', () => {
+            j.parts.splice(Number(b.dataset.delPart), 1);
+            saveDB(); renderTechJobDetail(j.id);
+          });
+        });
+
+        $('td-notes').addEventListener('input', e => { j.techNotes = e.target.value; saveDB(); });
+
+        $('td-finish').addEventListener('click', () => {
+          j.techNotes = $('td-notes').value.trim();
+          j.status = 'pending_approval';
+          j.finishedAt = Date.now();
+          saveDB();
+          activeTechJobId = null;
+          renderTech();
+          toast('تم إرسال المهمة للإدارة للمراجعة والاعتماد ✓');
+        });
+      }
+
+      populateLoginAccounts();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+  </script>
+</body>
+</html>
